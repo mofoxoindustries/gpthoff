@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BreathFlow Guide</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app__header">
+        <div>
+          <p class="eyebrow">BreathFlow Guide</p>
+          <h1>Guided breathing with retention tracking</h1>
+        </div>
+        <button id="startSession" class="primary">Start session</button>
+      </header>
+
+      <section class="panel settings">
+        <h2>Session setup</h2>
+        <form id="settingsForm">
+          <label>
+            Breaths per round
+            <input type="number" min="2" max="60" name="breaths" value="30" />
+          </label>
+          <label>
+            Seconds per breath cycle
+            <input type="number" min="2" max="20" step="1" name="breathSeconds" value="6" />
+          </label>
+          <label>
+            Rounds
+            <input type="number" min="1" max="12" name="rounds" value="3" />
+          </label>
+          <label>
+            Gentle start cue (seconds)
+            <input type="number" min="0" max="10" name="intro" value="3" />
+          </label>
+        </form>
+        <div class="settings__hint">
+          <p>Double tap anywhere to end retention. Desktop users can press the “End retention” button.</p>
+        </div>
+      </section>
+
+      <section class="panel live">
+        <div class="live__header">
+          <h2>Live round</h2>
+          <div class="live__meta">
+            <span id="roundLabel">Round 0 / 0</span>
+            <span id="phaseLabel">Idle</span>
+          </div>
+        </div>
+        <div class="bubble" id="breathingBubble">
+          <span id="bubbleText">Ready</span>
+        </div>
+        <div class="live__stats">
+          <div>
+            <p>Breaths remaining</p>
+            <strong id="breathsRemaining">0</strong>
+          </div>
+          <div>
+            <p>Retention timer</p>
+            <strong id="retentionTimer">00:00</strong>
+          </div>
+          <div>
+            <p>Reset inhale</p>
+            <strong id="resetTimer">00:15</strong>
+          </div>
+        </div>
+        <div class="live__actions">
+          <button id="endRetention" class="ghost" disabled>End retention</button>
+          <button id="skipReset" class="ghost" disabled>Skip reset inhale</button>
+        </div>
+      </section>
+
+      <section class="panel scoreboard">
+        <div class="scoreboard__summary">
+          <div>
+            <h2>Scoreboard</h2>
+            <p id="sessionSummary">No sessions yet. Start a session to log your first round.</p>
+          </div>
+          <div class="scoreboard__points">
+            <p>Total points</p>
+            <strong id="totalPoints">0</strong>
+            <span id="levelBadge">Level 1</span>
+          </div>
+        </div>
+        <div class="scoreboard__grid">
+          <div class="card">
+            <h3>Best retention</h3>
+            <p id="bestRetention">00:00</p>
+          </div>
+          <div class="card">
+            <h3>Sessions today</h3>
+            <p id="sessionsToday">0</p>
+          </div>
+          <div class="card">
+            <h3>Daily streak</h3>
+            <p id="dailyStreak">0 days</p>
+          </div>
+          <div class="card">
+            <h3>Badges</h3>
+            <p id="badgeList">Newcomer</p>
+          </div>
+        </div>
+        <div class="history">
+          <h3>Session history</h3>
+          <ul id="historyList"></ul>
+        </div>
+      </section>
+
+      <section class="panel calendar">
+        <div class="calendar__header">
+          <div>
+            <h2>Practice calendar</h2>
+            <p>Track practice across days, months, and years.</p>
+          </div>
+          <div class="calendar__controls">
+            <button id="prevMonth" class="ghost">◀</button>
+            <span id="calendarLabel"></span>
+            <button id="nextMonth" class="ghost">▶</button>
+          </div>
+        </div>
+        <div class="calendar__grid" id="calendarGrid"></div>
+        <div class="calendar__legend">
+          <span class="legend legend--light">1-2 sessions</span>
+          <span class="legend legend--medium">3-4 sessions</span>
+          <span class="legend legend--strong">5+ sessions</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>BreathFlow stores your scores locally in your browser. Use it often to build a long-term record.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
